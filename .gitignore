@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+
+# Production & Vite build outputs
+dist/
+dist-ssr/
+*.local
+
+# Native mobile & desktop build folders (generated during CI/CD)
+android/
+ios/
+release/
+out/
+
+# Environment secrets & keystores
+.env
+.env.*
+*.jks
+*.keystore
+*.p12
+*.mobileprovision
+
+# Editor & OS files
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+*.log
