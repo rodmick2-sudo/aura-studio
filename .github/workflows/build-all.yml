@@ -128,10 +128,11 @@ jobs:
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
           echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > android/app/release-keystore.jks
-          java -version
+          echo "JAVA_HOME=$JAVA_HOME"
+          "$JAVA_HOME/bin/java" -version
           cd android
           chmod +x gradlew
-          ./gradlew bundleRelease --no-daemon -Dorg.gradle.java.home="$JAVA_HOME" -Dorg.gradle.java.home="$JAVA_HOME" \
+          ./gradlew bundleRelease --no-daemon -Dorg.gradle.java.home="$JAVA_HOME" \
             -Pandroid.injected.signing.store.file="$GITHUB_WORKSPACE/android/app/release-keystore.jks" \
             -Pandroid.injected.signing.store.password="$ANDROID_KEYSTORE_PASSWORD" \
             -Pandroid.injected.signing.key.alias="$ANDROID_KEY_ALIAS" \
