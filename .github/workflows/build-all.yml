@@ -143,15 +143,23 @@ jobs:
           APPSTORE_API_ISSUER_ID: ${{ secrets.APPSTORE_API_ISSUER_ID }}
           APPSTORE_API_PRIVATE_KEY: ${{ secrets.APPSTORE_API_PRIVATE_KEY }}
         run: |
-          mkdir -p "$RUNNER_TEMP/api_keys"
-          printf "%s\n" "$APPSTORE_API_PRIVATE_KEY" > "$RUNNER_TEMP/api_keys/AuthKey_${APPSTORE_API_KEY_ID}.p8"
+          set -euo pipefail
+          KEY_ID=$(printf '%s' "$APPSTORE_API_KEY_ID" | tr -d '[:space:]')
+          ISSUER_ID=$(printf '%s' "$APPSTORE_API_ISSUER_ID" | tr -d '[:space:]')
+          mkdir -p private_keys
+          KEY_FILE="private_keys/AuthKey_${KEY_ID}.p8"
+          printf '%s\n' "$APPSTORE_API_PRIVATE_KEY" > "$KEY_FILE"
+          chmod 600 "$KEY_FILE"
+          ls -la private_keys
+          test -s "$KEY_FILE"
           IPA_PATH=$(find "$RUNNER_TEMP/ipa" -name "*.ipa" | head -n 1)
+          test -n "$IPA_PATH" && test -f "$IPA_PATH"
           xcrun altool --upload-app \
             -f "$IPA_PATH" \
             -t ios \
-            --apiKey "$APPSTORE_API_KEY_ID" \
-            --apiIssuer "$APPSTORE_API_ISSUER_ID" \
-            --api-key-path "$RUNNER_TEMP/api_keys"
+            --apiKey "$KEY_ID" \
+            --apiIssuer "$ISSUER_ID" \
+            --api-key-path "$KEY_FILE"
 
   build-android:
     name: Build Android (.aab)
