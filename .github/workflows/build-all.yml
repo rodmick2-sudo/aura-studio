@@ -148,10 +148,32 @@ jobs:
           ISSUER_ID=$(printf '%s' "$APPSTORE_API_ISSUER_ID" | tr -d '[:space:]')
           mkdir -p private_keys
           KEY_FILE="private_keys/AuthKey_${KEY_ID}.p8"
-          printf '%s\n' "$APPSTORE_API_PRIVATE_KEY" > "$KEY_FILE"
+          python3 -c 'import base64, os, re
+raw = os.environ.get("APPSTORE_API_PRIVATE_KEY", "").strip()
+if not raw:
+    raise SystemExit("APPSTORE_API_PRIVATE_KEY is empty")
+if "BEGIN PRIVATE KEY" not in raw:
+    try:
+        dec = base64.b64decode("".join(raw.split()), validate=True).decode("utf-8", errors="ignore").strip()
+        if "BEGIN PRIVATE KEY" in dec:
+            raw = dec
+    except Exception:
+        pass
+if "\n" in raw and "
+" not in raw:
+    raw = raw.replace("\n", "
+")
+m = re.search(r"(-----BEGIN [A-Z ]*PRIVATE KEY-----[\s\S]+?-----END [A-Z ]*PRIVATE KEY-----)", raw)
+pem = (m.group(1) if m else raw).strip() + "
+"
+with open(os.environ["KEY_FILE"], "w") as f:
+    f.write(pem)
+print("PEM header present:", "-----BEGIN PRIVATE KEY-----" in pem, "PEM footer present:", "-----END PRIVATE KEY-----" in pem, "Lines:", len(pem.splitlines()))
+'
           chmod 600 "$KEY_FILE"
           ls -la private_keys
           test -s "$KEY_FILE"
+          openssl ec -in "$KEY_FILE" -noout 2>/dev/null || openssl pkey -in "$KEY_FILE" -noout
           IPA_PATH=$(find "$RUNNER_TEMP/ipa" -name "*.ipa" | head -n 1)
           test -n "$IPA_PATH" && test -f "$IPA_PATH"
           xcrun altool --upload-app \
