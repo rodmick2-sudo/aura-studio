@@ -108,7 +108,7 @@ jobs:
           import os, re
           from pathlib import Path
 
-          team_id = os.environ["TEAM_ID"]
+          team_id = os.environ.get("TEAM_ID", "").strip()
           pbxproj = Path("ios/App/App.xcodeproj/project.pbxproj")
           if pbxproj.exists():
               content = pbxproj.read_text(encoding="utf-8")
