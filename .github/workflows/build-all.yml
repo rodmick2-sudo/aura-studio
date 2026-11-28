@@ -179,6 +179,8 @@ print("PEM footer present:", "-----END PRIVATE KEY-----" in pem)
 print("Line count:", len(pem.splitlines()))
 PYEOF
           chmod 600 "$KEY_FILE"
+          mkdir -p "$HOME/.appstoreconnect/private_keys"
+          cp "$KEY_FILE" "$HOME/.appstoreconnect/private_keys/"
           ls -la private_keys
           test -s "$KEY_FILE"
           openssl pkey -in "$KEY_FILE" -noout
@@ -189,7 +191,6 @@ PYEOF
             -t ios \
             --apiKey "$KEY_ID" \
             --apiIssuer "$ISSUER_ID" \
-            --api-key-path "$KEY_FILE"
   build-android:
     name: Build Android (.aab)
     runs-on: ubuntu-latest
