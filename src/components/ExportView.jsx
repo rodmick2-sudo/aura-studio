@@ -37,12 +37,17 @@ export default function ExportView({
     .filter(Boolean)
     .join(", ");
 
+  const cleanScene = activePersona.prompt.replace(/\s+/g, " ").trim();
+  const cleanAnchors = (activePersona.brandKit?.visualAnchors || "").replace(/\s+/g, " ").trim();
+
   const compiledVideoPrompt = [
-    `Subject: ${activePersona.name} (${(activePersona.brandKit?.visualAnchors || "").trim()})`,
-    `Scene: ${activePersona.prompt.trim()}`,
-    `Camera & Motion: Slow handheld push-in, subtle natural hair and fabric movement, warm ambient light shift, 24fps cinematic motion`,
-    `Aspect Ratio: ${ratioFlag}`,
-  ].join("\n");
+    cleanAnchors ? `${activePersona.name}, ${cleanAnchors}` : activePersona.name,
+    cleanScene,
+    "Slow handheld push-in, subtle natural hair and fabric movement, warm ambient light shift, 24fps cinematic motion",
+    `--ar ${ratioFlag}`,
+  ]
+    .filter(Boolean)
+    .join(", ");
 
   const compiledSpecSheet = [
     `PROJECT: ${activePersona.presetTitle || "Untitled Scene"}`,
