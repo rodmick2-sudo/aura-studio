@@ -102,6 +102,7 @@ jobs:
           TEAM_ID=$(printf '%s' "$IOS_TEAM_ID" | tr -d '[:space:]')
           test -n "$TEAM_ID"
           PROFILE_NAME=$(/usr/libexec/PlistBuddy -c "Print :Name" /dev/stdin <<< "$(security cms -D -i "$RUNNER_TEMP/profile.mobileprovision")")
+          export TEAM_ID
           python3 - << 'TEAM_EOF'
 import os, re
 from pathlib import Path
@@ -115,28 +116,7 @@ if pbxproj.exists():
     else:
         content = re.sub(
             r"(CODE_SIGN_STYLE\s*=\s*Manual;)",
-            rf"\1
-				DEVELOPMENT_TEAM = {team_id};",
-            content,
-        )
-    pbxproj.write_text(content, encoding="utf-8")
-    print("Set DEVELOPMENT_TEAM in project.pbxproj")
-TEAM_EOF
-          python3 - << 'TEAM_EOF'
-import os, re
-from pathlib import Path
-
-team_id = os.environ["TEAM_ID"]
-pbxproj = Path("ios/App/App.xcodeproj/project.pbxproj")
-if pbxproj.exists():
-    content = pbxproj.read_text(encoding="utf-8")
-    if re.search(r"DEVELOPMENT_TEAM\s*=\s*[^;]*;", content):
-        content = re.sub(r"(DEVELOPMENT_TEAM\s*=\s*)[^;]*;", rf"\g<1>{team_id};", content)
-    else:
-        content = re.sub(
-            r"(CODE_SIGN_STYLE\s*=\s*Manual;)",
-            rf"\1
-				DEVELOPMENT_TEAM = {team_id};",
+            rf"\1\n				DEVELOPMENT_TEAM = {team_id};",
             content,
         )
     pbxproj.write_text(content, encoding="utf-8")
@@ -163,8 +143,6 @@ TEAM_EOF
           PLIST_EOF
           sed -i '' "s/TEAM_ID_PLACEHOLDER/${TEAM_ID}/g; s/PROFILE_NAME_PLACEHOLDER/${PROFILE_NAME}/g" "$RUNNER_TEMP/ExportOptions.plist"
 
-          export TEAM_ID
-          export TEAM_ID
           set +e
           xcodebuild \
             -project ios/App/App.xcodeproj \
