@@ -167,29 +167,7 @@ jobs:
                 with plist_path.open("wb") as f:
                     plistlib.dump(plist_data, f)
             print("Configured CURRENT_PROJECT_VERSION =", build_num, "and ITSAppUsesNonExemptEncryption = False")
-            PLIST_FIX_EOF'
-          import os, re, plistlib
-          from pathlib import Path
-
-          build_num = os.environ.get("CURRENT_BUILD_NUM", "1")
-          pbxproj = Path("ios/App/App.xcodeproj/project.pbxproj")
-          if pbxproj.exists():
-          content = pbxproj.read_text(encoding="utf-8")
-          if re.search(r"CURRENT_PROJECT_VERSION\s*=\s*[^;]*;", content):
-          content = re.sub(r"(CURRENT_PROJECT_VERSION\s*=\s*)[^;]*;", rf"\g<1>{build_num};", content)
-          else:
-          content = re.sub(r"(DEVELOPMENT_TEAM\s*=\s*[^;]*;)", rf"\1\n\t\t\t\tCURRENT_PROJECT_VERSION = {build_num};", content)
-          pbxproj.write_text(content, encoding="utf-8")
-
-          plist_path = Path("ios/App/App/Info.plist")
-          if plist_path.exists():
-          with plist_path.open("rb") as f:
-          plist_data = plistlib.load(f)
-          plist_data["ITSAppUsesNonExemptEncryption"] = False
-          with plist_path.open("wb") as f:
-          plistlib.dump(plist_data, f)
-          print("Configured CURRENT_PROJECT_VERSION =", build_num, "and ITSAppUsesNonExemptEncryption = False")
-          PLIST_FIX_EOF
+            PLIST_FIX_EOF
 
           set +e
           xcodebuild \
