@@ -25,3 +25,5 @@ out/
 !.vscode/extensions.json
 .DS_Store
 *.log
+
+private_keys/
