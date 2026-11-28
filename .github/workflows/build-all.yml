@@ -182,34 +182,34 @@ jobs:
           KEY_FILE="private_keys/AuthKey_${KEY_ID}.p8"
           export KEY_FILE
           python3 - << 'PYEOF'
-import base64, os, re
+          import base64, os, re
 
-raw = os.environ.get("APPSTORE_API_PRIVATE_KEY", "").strip()
-if not raw:
-    raise SystemExit("APPSTORE_API_PRIVATE_KEY is empty")
+          raw = os.environ.get("APPSTORE_API_PRIVATE_KEY", "").strip()
+          if not raw:
+              raise SystemExit("APPSTORE_API_PRIVATE_KEY is empty")
 
-if "BEGIN PRIVATE KEY" not in raw:
-    try:
-        dec = base64.b64decode("".join(raw.split()), validate=True).decode("utf-8", errors="ignore").strip()
-        if "BEGIN PRIVATE KEY" in dec:
-            raw = dec
-    except Exception:
-        pass
+          if "BEGIN PRIVATE KEY" not in raw:
+              try:
+                  dec = base64.b64decode("".join(raw.split()), validate=True).decode("utf-8", errors="ignore").strip()
+                  if "BEGIN PRIVATE KEY" in dec:
+                      raw = dec
+              except Exception:
+                  pass
 
-if "\\n" in raw and "\n" not in raw:
-    raw = raw.replace("\\n", "\n")
+          if "\\n" in raw and "\n" not in raw:
+              raw = raw.replace("\\n", "\n")
 
-m = re.search(r"(-----BEGIN [A-Z ]*PRIVATE KEY-----[\s\S]+?-----END [A-Z ]*PRIVATE KEY-----)", raw)
-pem = (m.group(1) if m else raw).strip() + "\n"
+          m = re.search(r"(-----BEGIN [A-Z ]*PRIVATE KEY-----[\s\S]+?-----END [A-Z ]*PRIVATE KEY-----)", raw)
+          pem = (m.group(1) if m else raw).strip() + "\n"
 
-key_path = os.environ["KEY_FILE"]
-with open(key_path, "w", encoding="utf-8") as f:
-    f.write(pem)
+          key_path = os.environ["KEY_FILE"]
+          with open(key_path, "w", encoding="utf-8") as f:
+              f.write(pem)
 
-print("PEM header present:", "-----BEGIN PRIVATE KEY-----" in pem)
-print("PEM footer present:", "-----END PRIVATE KEY-----" in pem)
-print("Line count:", len(pem.splitlines()))
-PYEOF
+          print("PEM header present:", "-----BEGIN PRIVATE KEY-----" in pem)
+          print("PEM footer present:", "-----END PRIVATE KEY-----" in pem)
+          print("Line count:", len(pem.splitlines()))
+          PYEOF
           chmod 600 "$KEY_FILE"
           mkdir -p "$HOME/.appstoreconnect/private_keys"
           cp "$KEY_FILE" "$HOME/.appstoreconnect/private_keys/"
