@@ -104,25 +104,25 @@ jobs:
           test -n "$TEAM_ID"
           PROFILE_NAME=$(/usr/libexec/PlistBuddy -c "Print :Name" /dev/stdin <<< "$(security cms -D -i "$RUNNER_TEMP/profile.mobileprovision")")
           export TEAM_ID
-            python3 - << 'TEAM_EOF'
-            import os, re
-            from pathlib import Path
+          python3 - << 'TEAM_EOF'
+          import os, re
+          from pathlib import Path
 
-            team_id = os.environ.get("TEAM_ID", "").strip()
-            pbxproj = Path("ios/App/App.xcodeproj/project.pbxproj")
-            if pbxproj.exists():
-                content = pbxproj.read_text(encoding="utf-8")
-                if re.search(r"DEVELOPMENT_TEAM\s*=\s*[^;]*;", content):
-                    content = re.sub(r"(DEVELOPMENT_TEAM\s*=\s*)[^;]*;", rf"\g<1>{team_id};", content)
-                else:
-                    content = re.sub(
-                        r"(CODE_SIGN_STYLE\s*=\s*Manual;)",
-                        rf"\1\n\t\t\t\tDEVELOPMENT_TEAM = {team_id};",
-                        content,
-                    )
-                pbxproj.write_text(content, encoding="utf-8")
-                print("Set DEVELOPMENT_TEAM in project.pbxproj")
-            TEAM_EOF
+          team_id = os.environ.get("TEAM_ID", "").strip()
+          pbxproj = Path("ios/App/App.xcodeproj/project.pbxproj")
+          if pbxproj.exists():
+              content = pbxproj.read_text(encoding="utf-8")
+              if re.search(r"DEVELOPMENT_TEAM\s*=\s*[^;]*;", content):
+                  content = re.sub(r"(DEVELOPMENT_TEAM\s*=\s*)[^;]*;", rf"\g<1>{team_id};", content)
+              else:
+                  content = re.sub(
+                      r"(CODE_SIGN_STYLE\s*=\s*Manual;)",
+                      rf"\1\n\t\t\t\tDEVELOPMENT_TEAM = {team_id};",
+                      content,
+                  )
+              pbxproj.write_text(content, encoding="utf-8")
+              print("Set DEVELOPMENT_TEAM in project.pbxproj")
+          TEAM_EOF
           cat << 'PLIST_EOF' > "$RUNNER_TEMP/ExportOptions.plist"
           <?xml version="1.0" encoding="UTF-8"?>
           <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -144,35 +144,35 @@ jobs:
           PLIST_EOF
           sed -i '' "s/TEAM_ID_PLACEHOLDER/${TEAM_ID}/g; s/PROFILE_NAME_PLACEHOLDER/${PROFILE_NAME}/g" "$RUNNER_TEMP/ExportOptions.plist"
 
-            CURRENT_BUILD_NUM="${{ github.run_number }}"
-            python3 - << 'PLIST_FIX_EOF'
-            import os, re, plistlib
-            from pathlib import Path
+          CURRENT_BUILD_NUM="${{ github.run_number }}"
+          python3 - << 'PLIST_FIX_EOF'
+          import os, re, plistlib
+          from pathlib import Path
 
-            build_num = os.environ.get("CURRENT_BUILD_NUM", "1")
-            pbxproj = Path("ios/App/App.xcodeproj/project.pbxproj")
-            if pbxproj.exists():
-                content = pbxproj.read_text(encoding="utf-8")
-                if re.search(r"CURRENT_PROJECT_VERSION\s*=\s*[^;]*;", content):
-                    content = re.sub(r"(CURRENT_PROJECT_VERSION\s*=\s*)[^;]*;", rf"\g<1>{build_num};", content)
-                else:
-                    content = re.sub(
-                        r"(DEVELOPMENT_TEAM\s*=\s*[^;]*;)",
-                        rf"\1\n\t\t\t\tCURRENT_PROJECT_VERSION = {build_num};",
-                        content,
-                    )
-                pbxproj.write_text(content, encoding="utf-8")
+          build_num = os.environ.get("CURRENT_BUILD_NUM", "1")
+          pbxproj = Path("ios/App/App.xcodeproj/project.pbxproj")
+          if pbxproj.exists():
+              content = pbxproj.read_text(encoding="utf-8")
+              if re.search(r"CURRENT_PROJECT_VERSION\s*=\s*[^;]*;", content):
+                  content = re.sub(r"(CURRENT_PROJECT_VERSION\s*=\s*)[^;]*;", rf"\g<1>{build_num};", content)
+              else:
+                  content = re.sub(
+                      r"(DEVELOPMENT_TEAM\s*=\s*[^;]*;)",
+                      rf"\1\n\t\t\t\tCURRENT_PROJECT_VERSION = {build_num};",
+                      content,
+                  )
+              pbxproj.write_text(content, encoding="utf-8")
 
-            plist_path = Path("ios/App/App/Info.plist")
-            if plist_path.exists():
-                with plist_path.open("rb") as f:
-                    plist_data = plistlib.load(f)
-                plist_data["ITSAppUsesNonExemptEncryption"] = False
-                with plist_path.open("wb") as f:
-                    plistlib.dump(plist_data, f)
+          plist_path = Path("ios/App/App/Info.plist")
+          if plist_path.exists():
+              with plist_path.open("rb") as f:
+                  plist_data = plistlib.load(f)
+              plist_data["ITSAppUsesNonExemptEncryption"] = False
+              with plist_path.open("wb") as f:
+                  plistlib.dump(plist_data, f)
 
-            print("Configured CURRENT_PROJECT_VERSION =", build_num, "and ITSAppUsesNonExemptEncryption = False")
-            PLIST_FIX_EOF
+          print("Configured CURRENT_PROJECT_VERSION =", build_num, "and ITSAppUsesNonExemptEncryption = False")
+          PLIST_FIX_EOF
           set +e
           xcodebuild \
             -project ios/App/App.xcodeproj \
