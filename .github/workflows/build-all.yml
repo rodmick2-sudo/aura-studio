@@ -34,7 +34,7 @@ jobs:
         run: npm run desktop:pack
 
       - name: Upload Desktop Installers
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: aura-studio-desktop-${{ matrix.os }}
           path: |
@@ -287,6 +287,17 @@ jobs:
             npx cap add android
           fi
           npx cap sync android
+          VERSION_CODE="${{ github.run_number }}" python3 - << 'VER_EOF'
+import os, re
+from pathlib import Path
+vc = os.environ.get("VERSION_CODE", "1").strip()
+g = Path("android/app/build.gradle")
+if g.exists():
+    s = g.read_text(encoding="utf-8")
+    s = re.sub(r"(\bversionCode\s+)\d+", rf"\g<1>{vc}", s, count=1)
+    g.write_text(s, encoding="utf-8")
+    print("Set Android versionCode =", vc)
+VER_EOF
 
       - name: Decode keystore and build signed AAB
         env:
@@ -304,10 +315,11 @@ jobs:
             -Pandroid.injected.signing.store.file="$GITHUB_WORKSPACE/android/app/release-keystore.jks" \
             -Pandroid.injected.signing.store.password="$ANDROID_KEYSTORE_PASSWORD" \
             -Pandroid.injected.signing.key.alias="$ANDROID_KEY_ALIAS" \
-            -Pandroid.injected.signing.key.password="$ANDROID_KEY_PASSWORD"
+            -Pandroid.injected.signing.key.password="$ANDROID_KEY_PASSWORD" \
+            -PversionCode=${{ github.run_number }}
 
       - name: Upload signed AAB artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: aura-studio-android-aab
           path: android/app/build/outputs/bundle/release/app-release.aab
