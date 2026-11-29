@@ -288,16 +288,16 @@ jobs:
           fi
           npx cap sync android
           VERSION_CODE="${{ github.run_number }}" python3 - << 'VER_EOF'
-import os, re
-from pathlib import Path
-vc = os.environ.get("VERSION_CODE", "1").strip()
-g = Path("android/app/build.gradle")
-if g.exists():
-    s = g.read_text(encoding="utf-8")
-    s = re.sub(r"(\bversionCode\s+)\d+", rf"\g<1>{vc}", s, count=1)
-    g.write_text(s, encoding="utf-8")
-    print("Set Android versionCode =", vc)
-VER_EOF
+          import os, re
+          from pathlib import Path
+          vc = os.environ.get("VERSION_CODE", "1").strip()
+          g = Path("android/app/build.gradle")
+          if g.exists():
+              s = g.read_text(encoding="utf-8")
+              s = re.sub(r"(\bversionCode\s+)\d+", rf"\g<1>{vc}", s, count=1)
+              g.write_text(s, encoding="utf-8")
+              print("Set Android versionCode =", vc)
+          VER_EOF
 
       - name: Decode keystore and build signed AAB
         env:
