@@ -1,5 +1,8 @@
 name: Build Aura Studio (Desktop, iOS & Android)
 
+permissions:
+  contents: write
+
 on:
   workflow_dispatch:
   push:
@@ -320,10 +323,11 @@ jobs:
             -Pandroid.injected.signing.key.password="$ANDROID_KEY_PASSWORD" \
             -PversionCode=${{ github.run_number }}
 
-      - name: Upload signed AAB artifact
-        uses: actions/upload-artifact@v7
+      - name: Publish signed AAB to GitHub Release (bypasses artifact quota)
+        uses: softprops/action-gh-release@v2
         with:
-          retention-days: 2
-          name: aura-studio-android-aab
-          path: android/app/build/outputs/bundle/release/app-release.aab
-          if-no-files-found: error
+          tag_name: android-latest
+          name: Android Build (Latest)
+          prerelease: true
+          make_latest: "false"
+          files: android/app/build/outputs/bundle/release/app-release.aab
