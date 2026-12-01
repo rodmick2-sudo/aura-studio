@@ -14,6 +14,8 @@ import StudioView from "./components/StudioView";
 import BrandKitView from "./components/BrandKitView";
 import ExportView from "./components/ExportView";
 import SidebarSummary from "./components/SidebarSummary";
+import { useAuraBilling } from "./hooks/useAuraBilling";
+import { AuraPaywallModal } from "./components/AuraPaywallModal";
 
 function cloneInitialPersonas() {
   return JSON.parse(JSON.stringify(INITIAL_PERSONAS));
@@ -36,6 +38,26 @@ export default function App() {
   const [includeAnchorsInExport, setIncludeAnchorsInExport] = useState(true);
   const [copiedId, setCopiedId] = useState("");
   const [savedNotice, setSavedNotice] = useState("");
+  const [paywallOpen, setPaywallOpen] = useState(false);
+
+  const {
+    isPro,
+    monthlyPackage,
+    annualPackage,
+    purchasing,
+    error: billingError,
+    purchasePlan,
+    restorePurchases,
+  } = useAuraBilling();
+
+  const requirePro = (action) => {
+    if (isPro) {
+      action();
+      return true;
+    }
+    setPaywallOpen(true);
+    return false;
+  };
 
   const fileInputRef = useRef(null);
 
@@ -95,6 +117,11 @@ export default function App() {
 
   const handleCreatePersona = (e) => {
     e.preventDefault();
+    if (!isPro && Object.keys(personas).length >= 2) { setPaywallOpen(true); return; }
+    if (!isPro && Object.keys(personas).length >= 2) {
+      setPaywallOpen(true);
+      return;
+    }
     const cleanName = newPersonaName.trim();
     if (!cleanName) {
       showNotice("Enter a name for the new persona.");
@@ -157,6 +184,11 @@ export default function App() {
   };
 
   const handleSavePreset = () => {
+    if (!isPro && (activePersona.presets || []).length >= 3) { setPaywallOpen(true); return; }
+    if (!isPro && (activePersona.presets || []).length >= 3) {
+      setPaywallOpen(true);
+      return;
+    }
     const cleanTitle =
       activePersona.presetTitle.trim() ||
       `${activePersona.name} (${activePersona.aspectRatio})`;
@@ -202,6 +234,11 @@ export default function App() {
 
   const handleAddSwatch = (e) => {
     e.preventDefault();
+    if (!isPro) { setPaywallOpen(true); return; }
+    if (!isPro) {
+      setPaywallOpen(true);
+      return;
+    }
     const rawHex = newSwatchHex.trim();
     const cleanHex = rawHex.startsWith("#")
       ? rawHex.toUpperCase()
@@ -236,6 +273,11 @@ export default function App() {
   };
 
   const handleExportJson = async () => {
+    if (!isPro) { setPaywallOpen(true); return; }
+    if (!isPro) {
+      setPaywallOpen(true);
+      return;
+    }
     const fileName = `aura-studio-${activePersona.id}.json`;
     const payload = {
       app: "Aura Studio",
@@ -481,6 +523,17 @@ export default function App() {
           onCopy={handleCopy}
         />
       </main>
+
+      <AuraPaywallModal
+        isOpen={paywallOpen}
+        onClose={() => setPaywallOpen(false)}
+        monthlyPackage={monthlyPackage}
+        annualPackage={annualPackage}
+        purchasing={purchasing}
+        error={billingError}
+        onPurchase={purchasePlan}
+        onRestore={restorePurchases}
+      />
     </div>
   );
 }

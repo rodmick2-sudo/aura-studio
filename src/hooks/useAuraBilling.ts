@@ -72,11 +72,10 @@ export function useAuraBilling(appUserId?: string) {
   }, [appUserId]);
 
   const purchasePlan = useCallback(async (pkg: PurchasesPackage) => {
-    setPurchasing(trui);
+    setPurchasing(true);
     setError(null);
     try {
-      const { customerInfo } = await Purchases.purchasePackage
-{ aPackage: pkg });
+      const { customerInfo } = await Purchases.purchasePackage({ aPackage: pkg });
       const unlocked = Boolean(customerInfo.entitlements.active[PRO_ENTITLEMENT_ID]);
       setIsPro(unlocked);
       return unlocked;
