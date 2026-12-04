@@ -3,9 +3,14 @@ name: Build Android Release AAB
 on:
   workflow_dispatch:
 
+concurrency:
+  group: android-release-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -29,30 +34,64 @@ jobs:
 
       - name: Install Android 36 platform and build-tools
         run: |
-          yes | sdkmanager "platforms;android-36" "build-tools;35.0.0"
+          set -euo pipefail
+          yes | sdkmanager "platforms;android-36" "build-tools;36.0.0" "build-tools;35.0.0" || true
+          yes | sdkmanager --licenses >/dev/null || true
+          yes | sdkmanager "platforms;android-36" "build-tools;36.0.0" "build-tools;35.0.0"
 
-      - name: Install dependencies and sync Capacitor
+      - name: Install dependencies, ensure Android platform, and sync Capacitor
         run: |
+          set -euo pipefail
           npm ci
           npm run build
+          if [ ! -d android ]; then npx cap add android; fi
           npx cap sync android
 
-      - name: Configure release signing
+      - name: Validate and configure release signing
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
         run: |
-          echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > android/app/aura-upload.keystore
-          cat << 'INNER_EOF' > android/key.properties
-          storeFile=app/aura-upload.keystore
-          storePassword=${{ secrets.STORE_PASSWORD }}
-          keyPassword=${{ secrets.KEY_PASSWORD }}
-          keyAlias=${{ secrets.KEY_ALIAS }}
-          INNER_EOF
+          set -euo pipefail
+          for var_name in KEYSTORE_BASE64 STORE_PASSWORD KEY_PASSWORD KEY_ALIAS; do
+            val="${!var_name:-}"
+            if [ -z "$val" ]; then
+              echo "Missing required secret: $var_name" >&2
+              exit 1
+            fi
+            case "$val" in
+              *$'\n'*|*$''*) echo "Secret $var_name contains line breaks" >&2; exit 1 ;;
+            esac
+          done
+          mkdir -p android/app
+          printf '%s' "$KEYSTORE_BASE64" | base64 -d > android/app/aura-upload.keystore
+          test -s android/app/aura-upload.keystore
+          keytool -list -keystore android/app/aura-upload.keystore -storepass "$STORE_PASSWORD" >/dev/null
+          printf 'storeFile=app/aura-upload.keystore\nstorePassword=%s\nkeyPassword=%s\nkeyAlias=%s\n' \
+            "$STORE_PASSWORD" "$KEY_PASSWORD" "$KEY_ALIAS" > android/key.properties
+          test -f android/key.properties
 
-      - name: Build signed AAB
-        working-directory: android
-        run: ./gradlew bundleRelease --console=plain
+      - name: Build signed AAB and verify output
+        run: |
+          set -euo pipefail
+          ./gradlew -p android bundleRelease --console=plain
+          AAB_PATH=$(find android/app/build/outputs/bundle/release -maxdepth 1 -name '*.aab' -type f | head -n 1)
+          if [ -z "$AAB_PATH" ]; then
+            echo "No .aab file found under android/app/build/outputs/bundle/release" >&2
+            exit 1
+          fi
+          echo "Built AAB: $AAB_PATH"
+          sha256sum "$AAB_PATH"
+
+      - name: Clean up signing artifacts
+        if: always()
+        run: |
+          rm -f android/app/aura-upload.keystore android/key.properties
 
       - name: Upload AAB artifact
         uses: actions/upload-artifact@v4
         with:
           name: aura-studio-release-aab
-          path: android/app/build/outputs/bundle/release/app-release.aab
+          path: android/app/build/outputs/bundle/release/*.aab
