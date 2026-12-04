@@ -1,0 +1,290 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.aurastudioapps.app"
+4    android:versionCode="1"
+5    android:versionName="1.0" >
+6
+7    <uses-sdk
+8        android:minSdkVersion="24"
+9        android:targetSdkVersion="35" />
+10
+11    <!-- Permissions -->
+12
+13    <uses-permission android:name="android.permission.INTERNET" />
+13-->/home/rodmick2/aura-studio/android/app/src/main/AndroidManifest.xml:40:5-67
+13-->/home/rodmick2/aura-studio/android/app/src/main/AndroidManifest.xml:40:22-64
+14    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+14-->[com.revenuecat.purchases:purchases:11.4.3] /home/rodmick2/.gradle/caches/8.14.3/transforms/0b4d56000dc9dad648244ca5a818d57b/transformed/purchases-11.4.3/AndroidManifest.xml:9:5-79
+14-->[com.revenuecat.purchases:purchases:11.4.3] /home/rodmick2/.gradle/caches/8.14.3/transforms/0b4d56000dc9dad648244ca5a818d57b/transformed/purchases-11.4.3/AndroidManifest.xml:9:22-76
+15    <uses-permission android:name="com.android.vending.BILLING" />
+15-->[com.android.billingclient:billing:9.1.0] /home/rodmick2/.gradle/caches/8.14.3/transforms/7f068814b36ceb1503938b49217b4798/transformed/billing-9.1.0/AndroidManifest.xml:10:5-67
+15-->[com.android.billingclient:billing:9.1.0] /home/rodmick2/.gradle/caches/8.14.3/transforms/7f068814b36ceb1503938b49217b4798/transformed/billing-9.1.0/AndroidManifest.xml:10:22-64
+16
+17    <queries>
+17-->[com.android.billingclient:billing:9.1.0] /home/rodmick2/.gradle/caches/8.14.3/transforms/7f068814b36ceb1503938b49217b4798/transformed/billing-9.1.0/AndroidManifest.xml:12:5-19:15
+18        <intent>
+18-->[com.android.billingclient:billing:9.1.0] /home/rodmick2/.gradle/caches/8.14.3/transforms/7f068814b36ceb1503938b49217b4798/transformed/billing-9.1.0/AndroidManifest.xml:13:9-15:18
+19            <action android:name="com.android.vending.billing.InAppBillingService.BIND" />
+19-->[com.android.billingclient:billing:9.1.0] /home/rodmick2/.gradle/caches/8.14.3/transforms/7f068814b36ceb1503938b49217b4798/transformed/billing-9.1.0/AndroidManifest.xml:14:13-91
+19-->[com.android.billingclient:billing:9.1.0] /home/rodmick2/.gradle/caches/8.14.3/transforms/7f068814b36ceb1503938b49217b4798/transformed/billing-9.1.0/AndroidManifest.xml:14:21-88
+20        </intent>
+21        <intent>
+21-->[com.android.billingclient:billing:9.1.0] /home/rodmick2/.gradle/caches/8.14.3/transforms/7f068814b36ceb1503938b49217b4798/transformed/billing-9.1.0/AndroidManifest.xml:16:9-18:18
+22            <action android:name="com.google.android.apps.play.billingtestcompanion.BillingOverrideService.BIND" />
+22-->[com.android.billingclient:billing:9.1.0] /home/rodmick2/.gradle/caches/8.14.3/transforms/7f068814b36ceb1503938b49217b4798/transformed/billing-9.1.0/AndroidManifest.xml:17:13-116
+22-->[com.android.billingclient:billing:9.1.0] /home/rodmick2/.gradle/caches/8.14.3/transforms/7f068814b36ceb1503938b49217b4798/transformed/billing-9.1.0/AndroidManifest.xml:17:21-113
+23        </intent>
+24    </queries>
+25
+26    <permission
+26-->[androidx.core:core:1.17.0] /home/rodmick2/.gradle/caches/8.14.3/transforms/11094a199bb7945826b161d8a9c17beb/transformed/core-1.17.0/AndroidManifest.xml:22:5-24:47
+27        android:name="com.aurastudioapps.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+27-->[androidx.core:core:1.17.0] /home/rodmick2/.gradle/caches/8.14.3/transforms/11094a199bb7945826b161d8a9c17beb/transformed/core-1.17.0/AndroidManifest.xml:23:9-81
+28        android:protectionLevel="signature" />
+28-->[androidx.core:core:1.17.0] /home/rodmick2/.gradle/caches/8.14.3/transforms/11094a199bb7945826b161d8a9c17beb/transformed/core-1.17.0/AndroidManifest.xml:24:9-44
+29
+30    <uses-permission android:name="com.aurastudioapps.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+30-->[androidx.core:core:1.17.0] /home/rodmick2/.gradle/caches/8.14.3/transforms/11094a199bb7945826b161d8a9c17beb/transformed/core-1.17.0/AndroidManifest.xml:26:5-97
+30-->[androidx.core:core:1.17.0] /home/rodmick2/.gradle/caches/8.14.3/transforms/11094a199bb7945826b161d8a9c17beb/transformed/core-1.17.0/AndroidManifest.xml:26:22-94
+31
+32    <application
+32-->/home/rodmick2/aura-studio/android/app/src/main/AndroidManifest.xml:4:5-36:19
+33        android:allowBackup="true"
+33-->/home/rodmick2/aura-studio/android/app/src/main/AndroidManifest.xml:5:9-35
+34        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+34-->[androidx.core:core:1.17.0] /home/rodmick2/.gradle/caches/8.14.3/transforms/11094a199bb7945826b161d8a9c17beb/transformed/core-1.17.0/AndroidManifest.xml:28:18-86
+35        android:extractNativeLibs="false"
+36        android:icon="@mipmap/ic_launcher"
+36-->/home/rodmick2/aura-studio/android/app/src/main/AndroidManifest.xml:6:9-43
+37        android:label="@string/app_name"
+37-->/home/rodmick2/aura-studio/android/app/src/main/AndroidManifest.xml:7:9-41
+38        android:roundIcon="@mipmap/ic_launcher_round"
+38-->/home/rodmick2/aura-studio/android/app/src/main/AndroidManifest.xml:8:9-54
+39        android:supportsRtl="true"
+39-->/home/rodmick2/aura-studio/android/app/src/main/AndroidManifest.xml:9:9-35
+40        android:theme="@style/AppTheme" >
+40-->/home/rodmick2/aura-studio/android/app/src/main/AndroidManifest.xml:10:9-40
+41        <activity
+41-->/home/rodmick2/aura-studio/android/app/src/main/AndroidManifest.xml:12:9-25:20
+42            android:name="com.aurastudioapps.app.MainActivity"
+42-->/home/rodmick2/aura-studio/android/app/src/main/AndroidManifest.xml:14:13-41
+43            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|locale|smallestScreenSize|screenLayout|uiMode|navigation|density"
+43-->/home/rodmick2/aura-studio/android/app/src/main/AndroidManifest.xml:13:13-148
+44            android:exported="true"
+44-->/home/rodmick2/aura-studio/android/app/src/main/AndroidManifest.xml:18:13-36
+45            android:label="@string/title_activity_main"
+45-->/home/rodmick2/aura-studio/android/app/src/main/AndroidManifest.xml:15:13-56
+46            android:launchMode="singleTask"
+46-->/home/rodmick2/aura-studio/android/app/src/main/AndroidManifest.xml:17:13-44
+47            android:theme="@style/AppTheme.NoActionBarLaunch" >
+47-->/home/rodmick2/aura-studio/android/app/src/main/AndroidManifest.xml:16:13-62
+48            <intent-filter>
+48-->/home/rodmick2/aura-studio/android/app/src/main/AndroidManifest.xml:20:13-23:29
+49                <action android:name="android.intent.action.MAIN" />
+49-->/home/rodmick2/aura-studio/android/app/src/main/AndroidManifest.xml:21:17-69
+49-->/home/rodmick2/aura-studio/android/app/src/main/AndroidManifest.xml:21:25-66
+50
+51                <category android:name="android.intent.category.LAUNCHER" />
+51-->/home/rodmick2/aura-studio/android/app/src/main/AndroidManifest.xml:22:17-77
+51-->/home/rodmick2/aura-studio/android/app/src/main/AndroidManifest.xml:22:27-74
+52            </intent-filter>
+53        </activity>
+54
+55        <provider
+56            android:name="androidx.core.content.FileProvider"
+56-->/home/rodmick2/aura-studio/android/app/src/main/AndroidManifest.xml:28:13-62
+57            android:authorities="com.aurastudioapps.app.fileprovider"
+57-->/home/rodmick2/aura-studio/android/app/src/main/AndroidManifest.xml:29:13-64
+58            android:exported="false"
+58-->/home/rodmick2/aura-studio/android/app/src/main/AndroidManifest.xml:30:13-37
+59            android:grantUriPermissions="true" >
+59-->/home/rodmick2/aura-studio/android/app/src/main/AndroidManifest.xml:31:13-47
+60            <meta-data
+60-->/home/rodmick2/aura-studio/android/app/src/main/AndroidManifest.xml:32:13-34:64
+61                android:name="android.support.FILE_PROVIDER_PATHS"
+61-->/home/rodmick2/aura-studio/android/app/src/main/AndroidManifest.xml:33:17-67
+62                android:resource="@xml/file_paths" />
+62-->/home/rodmick2/aura-studio/android/app/src/main/AndroidManifest.xml:34:17-51
+63        </provider>
+64
+65        <receiver
+65-->[com.revenuecat.purchases:purchases-store-amazon:11.4.3] /home/rodmick2/.gradle/caches/8.14.3/transforms/8998d46ee2bad0eabe67b1a8ac4c0a8f/transformed/purchases-store-amazon-11.4.3/AndroidManifest.xml:8:9-15:20
+66            android:name="com.amazon.device.iap.ResponseReceiver"
+66-->[com.revenuecat.purchases:purchases-store-amazon:11.4.3] /home/rodmick2/.gradle/caches/8.14.3/transforms/8998d46ee2bad0eabe67b1a8ac4c0a8f/transformed/purchases-store-amazon-11.4.3/AndroidManifest.xml:9:13-66
+67            android:exported="true"
+67-->[com.revenuecat.purchases:purchases-store-amazon:11.4.3] /home/rodmick2/.gradle/caches/8.14.3/transforms/8998d46ee2bad0eabe67b1a8ac4c0a8f/transformed/purchases-store-amazon-11.4.3/AndroidManifest.xml:10:13-36
+68            android:permission="com.amazon.inapp.purchasing.Permission.NOTIFY" >
+68-->[com.revenuecat.purchases:purchases-store-amazon:11.4.3] /home/rodmick2/.gradle/caches/8.14.3/transforms/8998d46ee2bad0eabe67b1a8ac4c0a8f/transformed/purchases-store-amazon-11.4.3/AndroidManifest.xml:11:13-79
+69            <intent-filter>
+69-->[com.revenuecat.purchases:purchases-store-amazon:11.4.3] /home/rodmick2/.gradle/caches/8.14.3/transforms/8998d46ee2bad0eabe67b1a8ac4c0a8f/transformed/purchases-store-amazon-11.4.3/AndroidManifest.xml:12:13-14:29
+70                <action android:name="com.amazon.inapp.purchasing.NOTIFY" />
+70-->[com.revenuecat.purchases:purchases-store-amazon:11.4.3] /home/rodmick2/.gradle/caches/8.14.3/transforms/8998d46ee2bad0eabe67b1a8ac4c0a8f/transformed/purchases-store-amazon-11.4.3/AndroidManifest.xml:13:17-77
+70-->[com.revenuecat.purchases:purchases-store-amazon:11.4.3] /home/rodmick2/.gradle/caches/8.14.3/transforms/8998d46ee2bad0eabe67b1a8ac4c0a8f/transformed/purchases-store-amazon-11.4.3/AndroidManifest.xml:13:25-74
+71            </intent-filter>
+72        </receiver>
+73
+74        <activity
+74-->[com.revenuecat.purchases:purchases:11.4.3] /home/rodmick2/.gradle/caches/8.14.3/transforms/0b4d56000dc9dad648244ca5a818d57b/transformed/purchases-11.4.3/AndroidManifest.xml:12:9-15:75
+75            android:name="com.revenuecat.purchases.amazon.purchasing.ProxyAmazonBillingActivity"
+75-->[com.revenuecat.purchases:purchases:11.4.3] /home/rodmick2/.gradle/caches/8.14.3/transforms/0b4d56000dc9dad648244ca5a818d57b/transformed/purchases-11.4.3/AndroidManifest.xml:13:13-97
+76            android:configChanges="keyboard|keyboardHidden|screenLayout|screenSize|orientation"
+76-->[com.revenuecat.purchases:purchases:11.4.3] /home/rodmick2/.gradle/caches/8.14.3/transforms/0b4d56000dc9dad648244ca5a818d57b/transformed/purchases-11.4.3/AndroidManifest.xml:14:13-96
+77            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+77-->[com.revenuecat.purchases:purchases:11.4.3] /home/rodmick2/.gradle/caches/8.14.3/transforms/0b4d56000dc9dad648244ca5a818d57b/transformed/purchases-11.4.3/AndroidManifest.xml:15:13-72
+78        <activity
+78-->[com.revenuecat.purchases:purchases:11.4.3] /home/rodmick2/.gradle/caches/8.14.3/transforms/0b4d56000dc9dad648244ca5a818d57b/transformed/purchases-11.4.3/AndroidManifest.xml:16:9-20:74
+79            android:name="com.revenuecat.purchases.SimulatedStoreErrorDialogActivity"
+79-->[com.revenuecat.purchases:purchases:11.4.3] /home/rodmick2/.gradle/caches/8.14.3/transforms/0b4d56000dc9dad648244ca5a818d57b/transformed/purchases-11.4.3/AndroidManifest.xml:17:13-86
+80            android:configChanges="orientation|screenSize"
+80-->[com.revenuecat.purchases:purchases:11.4.3] /home/rodmick2/.gradle/caches/8.14.3/transforms/0b4d56000dc9dad648244ca5a818d57b/transformed/purchases-11.4.3/AndroidManifest.xml:18:13-59
+81            android:excludeFromRecents="true"
+81-->[com.revenuecat.purchases:purchases:11.4.3] /home/rodmick2/.gradle/caches/8.14.3/transforms/0b4d56000dc9dad648244ca5a818d57b/transformed/purchases-11.4.3/AndroidManifest.xml:19:13-46
+82            android:theme="@android:style/Theme.Material.Dialog.Alert" /> <!-- Tracks the started Activities from process start, so the SDK knows them even if it is configured later. -->
+82-->[com.revenuecat.purchases:purchases:11.4.3] /home/rodmick2/.gradle/caches/8.14.3/transforms/0b4d56000dc9dad648244ca5a818d57b/transformed/purchases-11.4.3/AndroidManifest.xml:20:13-71
+83        <provider
+83-->[com.revenuecat.purchases:purchases:11.4.3] /home/rodmick2/.gradle/caches/8.14.3/transforms/0b4d56000dc9dad648244ca5a818d57b/transformed/purchases-11.4.3/AndroidManifest.xml:22:9-30:20
+84            android:name="androidx.startup.InitializationProvider"
+84-->[com.revenuecat.purchases:purchases:11.4.3] /home/rodmick2/.gradle/caches/8.14.3/transforms/0b4d56000dc9dad648244ca5a818d57b/transformed/purchases-11.4.3/AndroidManifest.xml:23:13-67
+85            android:authorities="com.aurastudioapps.app.androidx-startup"
+85-->[com.revenuecat.purchases:purchases:11.4.3] /home/rodmick2/.gradle/caches/8.14.3/transforms/0b4d56000dc9dad648244ca5a818d57b/transformed/purchases-11.4.3/AndroidManifest.xml:24:13-68
+86            android:exported="false" >
+86-->[com.revenuecat.purchases:purchases:11.4.3] /home/rodmick2/.gradle/caches/8.14.3/transforms/0b4d56000dc9dad648244ca5a818d57b/transformed/purchases-11.4.3/AndroidManifest.xml:25:13-37
+87            <meta-data
+87-->[com.revenuecat.purchases:purchases:11.4.3] /home/rodmick2/.gradle/caches/8.14.3/transforms/0b4d56000dc9dad648244ca5a818d57b/transformed/purchases-11.4.3/AndroidManifest.xml:27:13-29:52
+88                android:name="com.revenuecat.purchases.utils.CurrentActivityTrackerInitializer"
+88-->[com.revenuecat.purchases:purchases:11.4.3] /home/rodmick2/.gradle/caches/8.14.3/transforms/0b4d56000dc9dad648244ca5a818d57b/transformed/purchases-11.4.3/AndroidManifest.xml:28:17-96
+89                android:value="androidx.startup" />
+89-->[com.revenuecat.purchases:purchases:11.4.3] /home/rodmick2/.gradle/caches/8.14.3/transforms/0b4d56000dc9dad648244ca5a818d57b/transformed/purchases-11.4.3/AndroidManifest.xml:29:17-49
+90            <meta-data
+90-->[androidx.emoji2:emoji2:1.3.0] /home/rodmick2/.gradle/caches/8.14.3/transforms/353d69426d62513a7e19e841051a3a44/transformed/emoji2-1.3.0/AndroidManifest.xml:29:13-31:52
+91                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+91-->[androidx.emoji2:emoji2:1.3.0] /home/rodmick2/.gradle/caches/8.14.3/transforms/353d69426d62513a7e19e841051a3a44/transformed/emoji2-1.3.0/AndroidManifest.xml:30:17-75
+92                android:value="androidx.startup" />
+92-->[androidx.emoji2:emoji2:1.3.0] /home/rodmick2/.gradle/caches/8.14.3/transforms/353d69426d62513a7e19e841051a3a44/transformed/emoji2-1.3.0/AndroidManifest.xml:31:17-49
+93            <meta-data
+93-->[androidx.lifecycle:lifecycle-process:2.6.2] /home/rodmick2/.gradle/caches/8.14.3/transforms/14a3b51da1167f75215e7e32d2231e74/transformed/lifecycle-process-2.6.2/AndroidManifest.xml:29:13-31:52
+94                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+94-->[androidx.lifecycle:lifecycle-process:2.6.2] /home/rodmick2/.gradle/caches/8.14.3/transforms/14a3b51da1167f75215e7e32d2231e74/transformed/lifecycle-process-2.6.2/AndroidManifest.xml:30:17-78
+95                android:value="androidx.startup" />
+95-->[androidx.lifecycle:lifecycle-process:2.6.2] /home/rodmick2/.gradle/caches/8.14.3/transforms/14a3b51da1167f75215e7e32d2231e74/transformed/lifecycle-process-2.6.2/AndroidManifest.xml:31:17-49
+96            <meta-data
+96-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/rodmick2/.gradle/caches/8.14.3/transforms/f95ab50c54d3211c648684c462933e30/transformed/profileinstaller-1.4.0/AndroidManifest.xml:29:13-31:52
+97                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+97-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/rodmick2/.gradle/caches/8.14.3/transforms/f95ab50c54d3211c648684c462933e30/transformed/profileinstaller-1.4.0/AndroidManifest.xml:30:17-85
+98                android:value="androidx.startup" />
+98-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/rodmick2/.gradle/caches/8.14.3/transforms/f95ab50c54d3211c648684c462933e30/transformed/profileinstaller-1.4.0/AndroidManifest.xml:31:17-49
+99        </provider>
+100
+101        <meta-data
+101-->[com.android.billingclient:billing:9.1.0] /home/rodmick2/.gradle/caches/8.14.3/transforms/7f068814b36ceb1503938b49217b4798/transformed/billing-9.1.0/AndroidManifest.xml:22:9-24:37
+102            android:name="com.google.android.play.billingclient.version"
+102-->[com.android.billingclient:billing:9.1.0] /home/rodmick2/.gradle/caches/8.14.3/transforms/7f068814b36ceb1503938b49217b4798/transformed/billing-9.1.0/AndroidManifest.xml:23:13-73
+103            android:value="9.1.0" />
+103-->[com.android.billingclient:billing:9.1.0] /home/rodmick2/.gradle/caches/8.14.3/transforms/7f068814b36ceb1503938b49217b4798/transformed/billing-9.1.0/AndroidManifest.xml:24:13-34
+104
+105        <activity
+105-->[com.android.billingclient:billing:9.1.0] /home/rodmick2/.gradle/caches/8.14.3/transforms/7f068814b36ceb1503938b49217b4798/transformed/billing-9.1.0/AndroidManifest.xml:26:9-30:75
+106            android:name="com.android.billingclient.api.ProxyBillingActivity"
+106-->[com.android.billingclient:billing:9.1.0] /home/rodmick2/.gradle/caches/8.14.3/transforms/7f068814b36ceb1503938b49217b4798/transformed/billing-9.1.0/AndroidManifest.xml:27:13-78
+107            android:configChanges="keyboard|keyboardHidden|screenLayout|screenSize|orientation"
+107-->[com.android.billingclient:billing:9.1.0] /home/rodmick2/.gradle/caches/8.14.3/transforms/7f068814b36ceb1503938b49217b4798/transformed/billing-9.1.0/AndroidManifest.xml:28:13-96
+108            android:exported="false"
+108-->[com.android.billingclient:billing:9.1.0] /home/rodmick2/.gradle/caches/8.14.3/transforms/7f068814b36ceb1503938b49217b4798/transformed/billing-9.1.0/AndroidManifest.xml:29:13-37
+109            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+109-->[com.android.billingclient:billing:9.1.0] /home/rodmick2/.gradle/caches/8.14.3/transforms/7f068814b36ceb1503938b49217b4798/transformed/billing-9.1.0/AndroidManifest.xml:30:13-72
+110        <activity
+110-->[com.android.billingclient:billing:9.1.0] /home/rodmick2/.gradle/caches/8.14.3/transforms/7f068814b36ceb1503938b49217b4798/transformed/billing-9.1.0/AndroidManifest.xml:31:9-35:75
+111            android:name="com.android.billingclient.api.ProxyBillingActivityV2"
+111-->[com.android.billingclient:billing:9.1.0] /home/rodmick2/.gradle/caches/8.14.3/transforms/7f068814b36ceb1503938b49217b4798/transformed/billing-9.1.0/AndroidManifest.xml:32:13-80
+112            android:configChanges="keyboard|keyboardHidden|screenLayout|screenSize|orientation"
+112-->[com.android.billingclient:billing:9.1.0] /home/rodmick2/.gradle/caches/8.14.3/transforms/7f068814b36ceb1503938b49217b4798/transformed/billing-9.1.0/AndroidManifest.xml:33:13-96
+113            android:exported="false"
+113-->[com.android.billingclient:billing:9.1.0] /home/rodmick2/.gradle/caches/8.14.3/transforms/7f068814b36ceb1503938b49217b4798/transformed/billing-9.1.0/AndroidManifest.xml:34:13-37
+114            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+114-->[com.android.billingclient:billing:9.1.0] /home/rodmick2/.gradle/caches/8.14.3/transforms/7f068814b36ceb1503938b49217b4798/transformed/billing-9.1.0/AndroidManifest.xml:35:13-72
+115        <activity
+115-->[com.google.android.gms:play-services-base:18.5.0] /home/rodmick2/.gradle/caches/8.14.3/transforms/c1b0052ae712299163f2612d6db27779/transformed/play-services-base-18.5.0/AndroidManifest.xml:5:9-173
+116            android:name="com.google.android.gms.common.api.GoogleApiActivity"
+116-->[com.google.android.gms:play-services-base:18.5.0] /home/rodmick2/.gradle/caches/8.14.3/transforms/c1b0052ae712299163f2612d6db27779/transformed/play-services-base-18.5.0/AndroidManifest.xml:5:19-85
+117            android:exported="false"
+117-->[com.google.android.gms:play-services-base:18.5.0] /home/rodmick2/.gradle/caches/8.14.3/transforms/c1b0052ae712299163f2612d6db27779/transformed/play-services-base-18.5.0/AndroidManifest.xml:5:146-170
+118            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+118-->[com.google.android.gms:play-services-base:18.5.0] /home/rodmick2/.gradle/caches/8.14.3/transforms/c1b0052ae712299163f2612d6db27779/transformed/play-services-base-18.5.0/AndroidManifest.xml:5:86-145
+119
+120        <meta-data
+120-->[com.google.android.gms:play-services-basement:18.9.0] /home/rodmick2/.gradle/caches/8.14.3/transforms/2d58e25df94a3d638cead9f8942fb04d/transformed/play-services-basement-18.9.0/AndroidManifest.xml:21:9-23:69
+121            android:name="com.google.android.gms.version"
+121-->[com.google.android.gms:play-services-basement:18.9.0] /home/rodmick2/.gradle/caches/8.14.3/transforms/2d58e25df94a3d638cead9f8942fb04d/transformed/play-services-basement-18.9.0/AndroidManifest.xml:22:13-58
+122            android:value="@integer/google_play_services_version" />
+122-->[com.google.android.gms:play-services-basement:18.9.0] /home/rodmick2/.gradle/caches/8.14.3/transforms/2d58e25df94a3d638cead9f8942fb04d/transformed/play-services-basement-18.9.0/AndroidManifest.xml:23:13-66
+123
+124        <receiver
+124-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/rodmick2/.gradle/caches/8.14.3/transforms/f95ab50c54d3211c648684c462933e30/transformed/profileinstaller-1.4.0/AndroidManifest.xml:34:9-52:20
+125            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+125-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/rodmick2/.gradle/caches/8.14.3/transforms/f95ab50c54d3211c648684c462933e30/transformed/profileinstaller-1.4.0/AndroidManifest.xml:35:13-76
+126            android:directBootAware="false"
+126-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/rodmick2/.gradle/caches/8.14.3/transforms/f95ab50c54d3211c648684c462933e30/transformed/profileinstaller-1.4.0/AndroidManifest.xml:36:13-44
+127            android:enabled="true"
+127-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/rodmick2/.gradle/caches/8.14.3/transforms/f95ab50c54d3211c648684c462933e30/transformed/profileinstaller-1.4.0/AndroidManifest.xml:37:13-35
+128            android:exported="true"
+128-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/rodmick2/.gradle/caches/8.14.3/transforms/f95ab50c54d3211c648684c462933e30/transformed/profileinstaller-1.4.0/AndroidManifest.xml:38:13-36
+129            android:permission="android.permission.DUMP" >
+129-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/rodmick2/.gradle/caches/8.14.3/transforms/f95ab50c54d3211c648684c462933e30/transformed/profileinstaller-1.4.0/AndroidManifest.xml:39:13-57
+130            <intent-filter>
+130-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/rodmick2/.gradle/caches/8.14.3/transforms/f95ab50c54d3211c648684c462933e30/transformed/profileinstaller-1.4.0/AndroidManifest.xml:40:13-42:29
+131                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+131-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/rodmick2/.gradle/caches/8.14.3/transforms/f95ab50c54d3211c648684c462933e30/transformed/profileinstaller-1.4.0/AndroidManifest.xml:41:17-91
+131-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/rodmick2/.gradle/caches/8.14.3/transforms/f95ab50c54d3211c648684c462933e30/transformed/profileinstaller-1.4.0/AndroidManifest.xml:41:25-88
+132            </intent-filter>
+133            <intent-filter>
+133-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/rodmick2/.gradle/caches/8.14.3/transforms/f95ab50c54d3211c648684c462933e30/transformed/profileinstaller-1.4.0/AndroidManifest.xml:43:13-45:29
+134                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+134-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/rodmick2/.gradle/caches/8.14.3/transforms/f95ab50c54d3211c648684c462933e30/transformed/profileinstaller-1.4.0/AndroidManifest.xml:44:17-85
+134-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/rodmick2/.gradle/caches/8.14.3/transforms/f95ab50c54d3211c648684c462933e30/transformed/profileinstaller-1.4.0/AndroidManifest.xml:44:25-82
+135            </intent-filter>
+136            <intent-filter>
+136-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/rodmick2/.gradle/caches/8.14.3/transforms/f95ab50c54d3211c648684c462933e30/transformed/profileinstaller-1.4.0/AndroidManifest.xml:46:13-48:29
+137                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+137-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/rodmick2/.gradle/caches/8.14.3/transforms/f95ab50c54d3211c648684c462933e30/transformed/profileinstaller-1.4.0/AndroidManifest.xml:47:17-88
+137-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/rodmick2/.gradle/caches/8.14.3/transforms/f95ab50c54d3211c648684c462933e30/transformed/profileinstaller-1.4.0/AndroidManifest.xml:47:25-85
+138            </intent-filter>
+139            <intent-filter>
+139-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/rodmick2/.gradle/caches/8.14.3/transforms/f95ab50c54d3211c648684c462933e30/transformed/profileinstaller-1.4.0/AndroidManifest.xml:49:13-51:29
+140                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+140-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/rodmick2/.gradle/caches/8.14.3/transforms/f95ab50c54d3211c648684c462933e30/transformed/profileinstaller-1.4.0/AndroidManifest.xml:50:17-95
+140-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/rodmick2/.gradle/caches/8.14.3/transforms/f95ab50c54d3211c648684c462933e30/transformed/profileinstaller-1.4.0/AndroidManifest.xml:50:25-92
+141            </intent-filter>
+142        </receiver>
+143
+144        <service
+144-->[com.google.android.datatransport:transport-backend-cct:3.1.8] /home/rodmick2/.gradle/caches/8.14.3/transforms/91cab33f7cebd26cffb6abbb3512dae5/transformed/transport-backend-cct-3.1.8/AndroidManifest.xml:28:9-34:19
+145            android:name="com.google.android.datatransport.runtime.backends.TransportBackendDiscovery"
+145-->[com.google.android.datatransport:transport-backend-cct:3.1.8] /home/rodmick2/.gradle/caches/8.14.3/transforms/91cab33f7cebd26cffb6abbb3512dae5/transformed/transport-backend-cct-3.1.8/AndroidManifest.xml:29:13-103
+146            android:exported="false" >
+146-->[com.google.android.datatransport:transport-backend-cct:3.1.8] /home/rodmick2/.gradle/caches/8.14.3/transforms/91cab33f7cebd26cffb6abbb3512dae5/transformed/transport-backend-cct-3.1.8/AndroidManifest.xml:30:13-37
+147            <meta-data
+147-->[com.google.android.datatransport:transport-backend-cct:3.1.8] /home/rodmick2/.gradle/caches/8.14.3/transforms/91cab33f7cebd26cffb6abbb3512dae5/transformed/transport-backend-cct-3.1.8/AndroidManifest.xml:31:13-33:39
+148                android:name="backend:com.google.android.datatransport.cct.CctBackendFactory"
+148-->[com.google.android.datatransport:transport-backend-cct:3.1.8] /home/rodmick2/.gradle/caches/8.14.3/transforms/91cab33f7cebd26cffb6abbb3512dae5/transformed/transport-backend-cct-3.1.8/AndroidManifest.xml:32:17-94
+149                android:value="cct" />
+149-->[com.google.android.datatransport:transport-backend-cct:3.1.8] /home/rodmick2/.gradle/caches/8.14.3/transforms/91cab33f7cebd26cffb6abbb3512dae5/transformed/transport-backend-cct-3.1.8/AndroidManifest.xml:33:17-36
+150        </service>
+151        <service
+151-->[com.google.android.datatransport:transport-runtime:3.1.8] /home/rodmick2/.gradle/caches/8.14.3/transforms/73e676baa5fcb8d621de99fba43c537e/transformed/transport-runtime-3.1.8/AndroidManifest.xml:26:9-30:19
+152            android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService"
+152-->[com.google.android.datatransport:transport-runtime:3.1.8] /home/rodmick2/.gradle/caches/8.14.3/transforms/73e676baa5fcb8d621de99fba43c537e/transformed/transport-runtime-3.1.8/AndroidManifest.xml:27:13-117
+153            android:exported="false"
+153-->[com.google.android.datatransport:transport-runtime:3.1.8] /home/rodmick2/.gradle/caches/8.14.3/transforms/73e676baa5fcb8d621de99fba43c537e/transformed/transport-runtime-3.1.8/AndroidManifest.xml:28:13-37
+154            android:permission="android.permission.BIND_JOB_SERVICE" >
+154-->[com.google.android.datatransport:transport-runtime:3.1.8] /home/rodmick2/.gradle/caches/8.14.3/transforms/73e676baa5fcb8d621de99fba43c537e/transformed/transport-runtime-3.1.8/AndroidManifest.xml:29:13-69
+155        </service>
+156
+157        <receiver
+157-->[com.google.android.datatransport:transport-runtime:3.1.8] /home/rodmick2/.gradle/caches/8.14.3/transforms/73e676baa5fcb8d621de99fba43c537e/transformed/transport-runtime-3.1.8/AndroidManifest.xml:32:9-34:40
+158            android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver"
+158-->[com.google.android.datatransport:transport-runtime:3.1.8] /home/rodmick2/.gradle/caches/8.14.3/transforms/73e676baa5fcb8d621de99fba43c537e/transformed/transport-runtime-3.1.8/AndroidManifest.xml:33:13-132
+159            android:exported="false" />
+159-->[com.google.android.datatransport:transport-runtime:3.1.8] /home/rodmick2/.gradle/caches/8.14.3/transforms/73e676baa5fcb8d621de99fba43c537e/transformed/transport-runtime-3.1.8/AndroidManifest.xml:34:13-37
+160    </application>
+161
+162</manifest>
