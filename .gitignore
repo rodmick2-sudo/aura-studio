@@ -27,3 +27,8 @@ out/
 *.log
 
 private_keys/
+android/key.properties
+android/local.properties
+android/app/build/
+android/build/
+.gradle/
