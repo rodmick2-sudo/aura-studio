@@ -61,9 +61,11 @@ jobs:
               echo "Missing required secret: $var_name" >&2
               exit 1
             fi
-            case "$val" in
-              *$'\n'*|*$''*) echo "Secret $var_name contains line breaks" >&2; exit 1 ;;
-            esac
+            cleaned=$(printf '%s' "$val" | tr -d '\r\n')
+            if [ "$cleaned" != "$val" ]; then
+              echo "Secret $var_name contains line breaks" >&2
+              exit 1
+            fi
           done
           mkdir -p android/app
           printf '%s' "$KEYSTORE_BASE64" | base64 -d > android/app/aura-upload.keystore
@@ -76,6 +78,7 @@ jobs:
       - name: Build signed AAB and verify output
         run: |
           set -euo pipefail
+          chmod +x android/gradlew
           ./gradlew -p android bundleRelease --console=plain
           AAB_PATH=$(find android/app/build/outputs/bundle/release -maxdepth 1 -name '*.aab' -type f | head -n 1)
           if [ -z "$AAB_PATH" ]; then
