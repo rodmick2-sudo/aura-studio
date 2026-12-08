@@ -108,12 +108,13 @@ jobs:
           TEAM_ID=$(printf '%s' "$IOS_TEAM_ID" | tr -d '[:space:]')
           test -n "$TEAM_ID"
           PROFILE_NAME=$(/usr/libexec/PlistBuddy -c "Print :Name" /dev/stdin <<< "$(security cms -D -i "$RUNNER_TEMP/profile.mobileprovision")")
-          export TEAM_ID
+          export TEAM_ID PROFILE_NAME
           python3 - << 'TEAM_EOF'
           import os, re
           from pathlib import Path
 
           team_id = os.environ.get("TEAM_ID", "").strip()
+          profile_name = os.environ.get("PROFILE_NAME", "").strip()
           pbxproj = Path("ios/App/App.xcodeproj/project.pbxproj")
           if pbxproj.exists():
               content = pbxproj.read_text(encoding="utf-8")
@@ -125,8 +126,18 @@ jobs:
                       rf"\1\n\t\t\t\tDEVELOPMENT_TEAM = {team_id};",
                       content,
                   )
+              if profile_name:
+                  esc_prof = profile_name.replace('"', '\\"')
+                  if re.search(r"PROVISIONING_PROFILE_SPECIFIER\s*=\s*[^;]*;", content):
+                      content = re.sub(r"(PROVISIONING_PROFILE_SPECIFIER\s*=\s*)[^;]*;", rf'\g<1>"{esc_prof}";', content)
+                  else:
+                      content = re.sub(
+                          r"(CODE_SIGN_STYLE\s*=\s*Manual;)",
+                          rf'\1\n\t\t\t\tPROVISIONING_PROFILE_SPECIFIER = "{esc_prof}";',
+                          content,
+                      )
               pbxproj.write_text(content, encoding="utf-8")
-              print("Set DEVELOPMENT_TEAM in project.pbxproj")
+              print("Set DEVELOPMENT_TEAM and PROVISIONING_PROFILE_SPECIFIER in project.pbxproj")
           TEAM_EOF
           cat << 'PLIST_EOF' > "$RUNNER_TEMP/ExportOptions.plist"
           <?xml version="1.0" encoding="UTF-8"?>
@@ -189,7 +200,6 @@ jobs:
             DEVELOPMENT_TEAM="$TEAM_ID" \
             CODE_SIGN_STYLE=Manual \
             CODE_SIGN_IDENTITY="Apple Distribution" \
-            
             archive | tee "$RUNNER_TEMP/xcodebuild.log"
           ARCHIVE_EXIT=${PIPESTATUS[0]}
           set -e
