@@ -14,6 +14,7 @@
     "@capacitor/cli": "^8.6.2",
     "@capacitor/core": "^8.6.2",
     "@capacitor/filesystem": "^8.1.5",
+    "@capacitor/ios": "^8.6.3",
     "@capacitor/share": "^8.0.3",
     "@revenuecat/purchases-capacitor": "^15.0.0",
     "lucide-react": "^0.460.0",
