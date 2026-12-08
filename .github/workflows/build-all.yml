@@ -117,27 +117,33 @@ jobs:
           profile_name = os.environ.get("PROFILE_NAME", "").strip()
           pbxproj = Path("ios/App/App.xcodeproj/project.pbxproj")
           if pbxproj.exists():
+              import re as _re
               content = pbxproj.read_text(encoding="utf-8")
-              if re.search(r"DEVELOPMENT_TEAM\s*=\s*[^;]*;", content):
-                  content = re.sub(r"(DEVELOPMENT_TEAM\s*=\s*)[^;]*;", rf"\g<1>{team_id};", content)
-              else:
-                  content = re.sub(
-                      r"(CODE_SIGN_STYLE\s*=\s*Manual;)",
-                      rf"\1\n\t\t\t\tDEVELOPMENT_TEAM = {team_id};",
-                      content,
-                  )
-              if profile_name:
-                  esc_prof = profile_name.replace('"', '\\"')
-                  if re.search(r"PROVISIONING_PROFILE_SPECIFIER\s*=\s*[^;]*;", content):
-                      content = re.sub(r"(PROVISIONING_PROFILE_SPECIFIER\s*=\s*)[^;]*;", rf'\g<1>"{esc_prof}";', content)
+              esc_prof = profile_name.replace('"', '\\"')
+
+              def patch_block(m):
+                  blk = m.group(0)
+                  if "PRODUCT_BUNDLE_IDENTIFIER" not in blk:
+                      return blk
+                  if _re.search(r"\bCODE_SIGN_STYLE\s*=", blk):
+                      blk = _re.sub(r"(\bCODE_SIGN_STYLE\s*=\s*)[^;]*;", r"\1Manual;", blk)
                   else:
-                      content = re.sub(
-                          r"(CODE_SIGN_STYLE\s*=\s*Manual;)",
-                          rf'\1\n\t\t\t\tPROVISIONING_PROFILE_SPECIFIER = "{esc_prof}";',
-                          content,
-                      )
+                      blk = _re.sub(r"(PRODUCT_BUNDLE_IDENTIFIER\s*=\s*[^;]*;)", r"\1\n\t\t\t\tCODE_SIGN_STYLE = Manual;", blk)
+                  if team_id:
+                      if _re.search(r"\bDEVELOPMENT_TEAM\s*=", blk):
+                          blk = _re.sub(r"(\bDEVELOPMENT_TEAM\s*=\s*)[^;]*;", lambda x: f"{x.group(1)}{team_id};", blk)
+                      else:
+                          blk = _re.sub(r"(CODE_SIGN_STYLE\s*=\s*Manual;)", lambda x: f"{x.group(1)}\n\t\t\t\tDEVELOPMENT_TEAM = {team_id};", blk)
+                  if profile_name:
+                      if _re.search(r"\bPROVISIONING_PROFILE_SPECIFIER\s*=", blk):
+                          blk = _re.sub(r"(\bPROVISIONING_PROFILE_SPECIFIER\s*=\s*)[^;]*;", lambda x: f'{x.group(1)}"{esc_prof}";', blk)
+                      else:
+                          blk = _re.sub(r"(CODE_SIGN_STYLE\s*=\s*Manual;)", lambda x: f'{x.group(1)}\n\t\t\t\tPROVISIONING_PROFILE_SPECIFIER = "{esc_prof}";', blk)
+                  return blk
+
+              content = _re.sub(r"buildSettings\s*=\s*\{.*?\};", patch_block, content, flags=_re.DOTALL)
               pbxproj.write_text(content, encoding="utf-8")
-              print("Set DEVELOPMENT_TEAM and PROVISIONING_PROFILE_SPECIFIER in project.pbxproj")
+              print("Patched buildSettings in project.pbxproj -> team:", team_id, "profile:", profile_name)
           TEAM_EOF
           cat << 'PLIST_EOF' > "$RUNNER_TEMP/ExportOptions.plist"
           <?xml version="1.0" encoding="UTF-8"?>
