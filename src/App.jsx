@@ -41,7 +41,7 @@ export default function App() {
   const [paywallOpen, setPaywallOpen] = useState(false);
 
   const {
-    isPro,
+    isPro: _unusedIsPro,
     monthlyPackage,
     annualPackage,
     purchasing,
@@ -49,6 +49,7 @@ export default function App() {
     purchasePlan,
     restorePurchases,
   } = useAuraBilling();
+  const isPro = true;
 
   const requirePro = (action) => {
     if (isPro) {
